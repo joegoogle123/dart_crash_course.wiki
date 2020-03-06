@@ -45,9 +45,35 @@ You may already have git and not know it try the following
 ```
 git --version
 ```
-brew install git
-```
+If nothing is shown we need to get it ourselves using __Xcode__. 
 
+```
+xcode-select --install
+```
+This will eventually prompt you in a screen to install. Once the installation is complete check if Git accessible via the terminal using the previously supplied command.
+## Configure Git and setup SSH keys on Github
+Set up your user data on your machine by executing the following commands:
+```
+git config --global user.name "<your_name>"
+git config --global user.email "<your_email>"
+```
+Generate a new SSH key pair on your machine.
+```
+ssh-keygen -t rsa -b 4096 -C "<your_email>"
+```
+The above command should lead to the following questions
+> Enter file in which to save the key (/home/ylo/.ssh/id_rsa): 
+
+> Enter passphrase (empty for no passphrase): 
+
+> Enter same passphrase again: 
+
+Just press `enter` for each question to continue. To ensure you have the files `id_rsa` and `id_rsa.pub` do the 
+ following 
+```
+ls ~/.ssh | grep id_rsa
+```
+If the key generation worked then you should see the files mentioned above.
 For now
 Execute the following command to clone the repository
 ```
