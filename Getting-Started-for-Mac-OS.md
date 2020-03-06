@@ -80,9 +80,31 @@ Now we must add contents of `id_rsa.pub` into your GitHub account. First login i
 pbcopy < ~/.ssh/id_rsa.pub
 ```
 This will copy the key into your clipboard. Now back on GitHub click on the green button `New SSH key` and paste the key into the box with the title "key".
-
+Perform the following commands:
+```
+cd ~/.ssh
+touch config
+```
+Now open the config file in your favorite editor and copy the below contents into `~/.ssh/config`
+```
+Host *
+  AddKeysToAgent yes
+  UseKeychain yes
+  IdentityFile ~/.ssh/id_rsa
+```
+Perform the following to add your private key into your `keychain access`
+```
+ssh-add -K ~/.ssh/id_rsa
+```
+Verify you can communicate with GitHub via
+```
+ssh -T git@github.com
+```
+This should output something along the lines of 
+> Hi _username_! You've successfully authenticated, but GitHub does not
+> provide shell access.
+## Cloning Repository
 Finally, execute the following commands to clone the repository
-
 ```
 cd ~
 mkdir repo
