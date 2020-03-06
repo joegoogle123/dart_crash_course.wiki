@@ -74,11 +74,28 @@ Just press `enter` for each question to continue. To ensure you have the files `
 ls ~/.ssh | grep id_rsa
 ```
 If the key generation worked then you should see the files mentioned above.
-For now
-Execute the following command to clone the repository
+
+Now we must add contents of `id_rsa.pub` into your GitHub account. First login into your account and go to the following link: https://github.com/settings/keys. Open up your terminal and execute the following
 ```
+pbcopy < ~/.ssh/id_rsa.pub
+```
+This will copy the key into your clipboard. Now back on GitHub click on the green button `New SSH key` and paste the key into the box with the title "key".
+
+Finally, execute the following commands to clone the repository
+
+```
+cd ~
+mkdir repo
+cd repo
 git clone https://github.com/joegoogle123/dart_crash_course.git
 ```
-
-# Learn the Command Line
-Learning to use the command line ie __Bash__ is important in every novice's journey. The bash is the window into the world of computers. Its where 
+## Loading first dart project into Intellij
+If this is your first time opening Intellij, there should be a link `Import Project` and open 
+```
+${HOME}/repo/dart_crash_course/lession1_basic_types
+```
+Once the project has been loaded navigate to 
+```
+dart_crash_course/lesson_1_basic_types/bin/main.dart
+```
+In the top Intellij, there should be a green arrow. Click on a program should print "Hello World!"
