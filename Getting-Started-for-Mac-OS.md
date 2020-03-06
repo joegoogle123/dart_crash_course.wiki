@@ -92,10 +92,15 @@ git clone https://github.com/joegoogle123/dart_crash_course.git
 ## Loading first dart project into Intellij
 If this is your first time opening Intellij, there should be a link `Import Project` and open 
 ```
-${HOME}/repo/dart_crash_course/lession1_basic_types
+${HOME}/repo/dart_crash_course/
 ```
-Once the project has been loaded navigate to 
+Navigate through the options just keep clicking continue/yes. Then using the file tree go to:
 ```
 dart_crash_course/lesson_1_basic_types/bin/main.dart
 ```
 In the top Intellij, there should be a green arrow. Click on a program should print "Hello World!"
+If this is not your first time opening a project then, to open a new project from existing sources do the following
+```
+File -> New -> Project From Existing Sources -> <folder that says dart_crash_course>
+```
+Then follow the steps above.
